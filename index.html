@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MineRender: Minecraft add-on for Blender | Atom Studios</title>
+    <meta name="claude:search" content="Showcase website of MineRender, a Blender add-on that imports a saved Minecraft world with its posed characters and cameras and lights it for a picture. A curved wall of renders to drag, a before and after slider, ten cinematic looks to switch, a time of day slider, a glow color picker, features, install steps and questions. Black page with light blue accents, in the style of a design portfolio." />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="MineRender is a Blender add-on that brings in your saved Minecraft world, your posed characters and your camera with one click, and lights them for a picture." />
+    <!-- Change these three addresses if the page goes somewhere else. -->
+    <link rel="canonical" href="https://minerender.atomstudios.in/" />
+    <meta property="og:url" content="https://minerender.atomstudios.in/" />
+    <meta property="og:image" content="https://minerender.atomstudios.in/images/social.jpg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Atom Studios" />
+    <meta property="og:title" content="MineRender: your Minecraft world, rendered in Blender" />
+    <meta property="og:description" content="Import your saved world, your characters and your camera with one click. Ten cinematic looks, glow in any color, realistic water and more." />
+    <meta property="og:image:alt" content="A character with a red cape raises a sword on a snowy Minecraft mountain in the evening" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "MineRender",
+        "softwareVersion": "3.9.0",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows 11",
+        "softwareRequirements": "Blender 5.3 or newer",
+        "description": "Blender add-on that imports a saved Minecraft world with its posed characters and cameras and lights it for a picture.",
+        "url": "https://minerender.atomstudios.in/",
+        "image": "https://minerender.atomstudios.in/images/social.jpg",
+        "author": { "@type": "Organization", "name": "Atom Studios", "alternateName": "AtommHere", "url": "https://www.atomstudios.in/" }
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png" />
+    <link rel="apple-touch-icon" href="images/favicon-192.png" />
+    <link rel="preload" href="fonts/Sora-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="dots" id="dots" aria-hidden="true"><canvas></canvas></div>
+
+    <main class="gallery" id="top" aria-label="MineRender">
+      <div class="viewport" id="viewport" aria-label="Wall of pictures made with MineRender">
+        <div class="plane" id="plane"></div>
+      </div>
+      <div class="edge-shade" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <button class="wordmark" id="home" aria-label="MineRender, reset the wall">MineRender<span class="wordmark-star" aria-hidden="true">✳</span></button>
+        <div class="top-actions">
+          <button class="tool-button accent-button" id="reset-top" aria-label="Reset the wall" title="Reset the wall"><span aria-hidden="true">✳</span></button>
+          <button class="tool-button search-button" id="search-open" aria-label="Search the page" title="Search the page (Ctrl or Cmd K)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            <span class="shortcut">Ctrl K</span>
+          </button>
+          <button class="tool-button frame-button" data-download aria-label="Download MineRender" title="Download MineRender">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="intro">
+        <h1>Your Minecraft world, <span>rendered in Blender.</span></h1>
+        <div class="intro-side">
+          <p>MineRender brings in your saved world, your posed characters and your camera with one click. Then you pick a look and render.</p>
+          <div class="intro-buttons">
+            <button class="pill pill--light" data-download>Download <span aria-hidden="true">↓</span></button>
+            <a class="pill" href="#one-click">See what it does</a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="gallery-controls">
+        <div class="gallery-hint"><span class="hint-icon" aria-hidden="true">✳</span><span>Drag to explore</span></div>
+        <div class="motion-controls">
+          <button id="motion-toggle" aria-label="Pause motion" title="Pause motion" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+          <button id="reset" aria-label="Reset the wall" title="Reset the wall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+        </div>
+      </footer>
+    </main>
+
+    <button class="float-cta" id="float-cta" data-download hidden>Download <span aria-hidden="true">↓</span></button>
+
+    <section class="impact" id="one-click" aria-labelledby="cast-title">
+      <div class="impact-stat">
+        <img src="images/army.webp" alt="Two armies of Minecraft players in diamond and netherite armor face each other up to the horizon" width="1600" height="900" loading="lazy" decoding="async" />
+        <div>
+          <p class="impact-number" role="img" aria-label="100,000"><span id="counter" aria-hidden="true">0</span></p>
+          <p class="impact-caption">soldiers in this scene. All of them came in with one click.</p>
+        </div>
+      </div>
+      <div class="cast" id="cast">
+        <div class="cast-head">
+          <h2 id="cast-title">Import from NPC Studio.</h2>
+          <p>Everything you placed comes into Blender with one click, the way you left it, together with the world around it.</p>
+        </div>
+        <div class="cast-stage" id="cast-stage">
+          <div class="cast-picture" id="cast-picture">
+            <img src="images/cast.webp" alt="On a dark stage: a boat with a chest, an Enderman, a creeper and a fox, a player in trimmed netherite armor, AtommHere waving, a player with a red cape, a white robot, and a diamond sword with a lantern" width="2600" height="1000" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <a class="cast-more" href="https://discord.com/users/918805964965171220" target="_blank" rel="noopener noreferrer">Something missing? Tell me on Discord <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="plain" id="before" aria-labelledby="before-title">
+      <h2 id="before-title">Same world. One click later.</h2>
+      <div class="compare" id="compare" style="--at:50%">
+        <div class="compare-pair is-active">
+          <img src="images/look-golden.webp" alt="After: the same mountain in the look Golden hour, with low sun and warm haze" width="1600" height="900" loading="lazy" decoding="async" />
+          <img class="compare-reveal" src="images/look-game.webp" alt="Before: a character on a snowy mountain in the light of the game" width="1600" height="900" loading="lazy" decoding="async" />
+        </div>
+        <div class="compare-pair" aria-hidden="true">
+          <img src="images/lantern.webp" alt="After: a night walk with a lantern in the look Moonlight" width="1600" height="900" loading="lazy" decoding="async" />
+          <img class="compare-reveal" src="images/lantern-game.webp" alt="Before: the same night in the light of the game" width="1600" height="900" loading="lazy" decoding="async" />
+        </div>
+        <div class="compare-pair" aria-hidden="true">
+          <img src="images/wither.webp" alt="After: a Wither above a lava pool in the look Lava glow" width="1600" height="900" loading="lazy" decoding="async" />
+          <img class="compare-reveal" src="images/wither-game.webp" alt="Before: the same hall in the light of the game" width="1600" height="900" loading="lazy" decoding="async" />
+        </div>
+        <div class="compare-labels" aria-hidden="true"><span>Light of the game</span><span id="compare-name">Golden hour</span></div>
+        <div class="compare-divider" aria-hidden="true"><span>↔</span></div>
+        <input id="compare-range" type="range" min="0" max="100" step="any" value="50" aria-label="Compare the light of the game with the cinematic look" aria-valuetext="50% light of the game" />
+      </div>
+    </section>
+
+    <div class="sections">
+      <section class="block" id="looks" aria-labelledby="looks-title">
+        <div class="head">
+          <h2 id="looks-title">Ten looks.</h2>
+          <p>Each one is a click. Sun, sky, fog, glow and the light on your characters change together, and the characters keep their Minecraft colors.</p>
+        </div>
+        <div class="stage" id="look-stage">
+          <img id="look-base" src="images/look-golden.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+          <div class="stage-text" aria-live="polite"><strong id="look-name">Golden hour</strong><span id="look-note">Low warm sun behind the characters and glowing haze</span></div>
+        </div>
+        <div class="film" id="look-film" role="group" aria-label="Choose a look"></div>
+      </section>
+
+      <section class="block" id="play" aria-labelledby="play-title">
+        <h2 id="play-title">Try it here.</h2>
+        <div class="duo">
+          <article class="play">
+            <div class="play-picture" id="hours">
+              <img src="images/hours/02.webp" alt="A mountain village in Minecraft light" width="960" height="600" loading="lazy" decoding="async" />
+              <output class="play-badge" id="hours-clock" for="hours-range">12:00</output>
+            </div>
+            <div class="play-text">
+              <h3>Any hour</h3>
+              <p>Without a cinematic look you get the light of the game: morning, noon, dusk, and torches at night.</p>
+              <label class="slider"><span class="sr-only">Time of day</span><input id="hours-range" type="range" min="0" max="12" step="any" value="3" aria-label="Time of day" /></label>
+            </div>
+          </article>
+          <article class="play">
+            <div class="play-picture" id="glow">
+              <img src="images/glow/base.webp" alt="A character in a dark forest raises a sword" width="960" height="600" loading="lazy" decoding="async" />
+              <i class="glow-light"></i><i class="glow-core"></i>
+            </div>
+            <div class="play-text">
+              <h3>Any color</h3>
+              <p>Click what should glow and choose its color. It lights up everything around it.</p>
+              <div class="swatches" id="swatches" role="group" aria-label="Glow color"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="block" id="features" aria-labelledby="features-title">
+        <div class="head">
+          <h2 id="features-title">And a lot more.</h2>
+          <p>Change what you imported, add what is missing, and render it the way you need it.</p>
+        </div>
+        <div class="cards" id="cards"></div>
+      </section>
+
+      <section class="block" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">From game to picture.</h2>
+        <ol class="steps" id="steps"></ol>
+      </section>
+
+      <section class="block get" id="install" aria-labelledby="install-title">
+        <div class="get-side">
+          <h2 id="install-title">Get it running.</h2>
+          <p>MineRender 3.9.0 was tested with Blender 5.3.1 on Windows 11. It reads your worlds by itself, and the pictures of the blocks come from your own game files.</p>
+          <div class="get-buttons">
+            <button class="pill pill--light" data-download>Download <span aria-hidden="true">↓</span></button>
+            <a class="pill" href="download/MineRender_v3.9.0_Guide.pdf" target="_blank" rel="noopener">Read the guide</a>
+          </div>
+          <img src="images/install.webp" alt="Blender Preferences, Add-ons page: the menu at the top right with Install from Disk, and MineRender ticked in the list" width="1100" height="601" loading="lazy" decoding="async" />
+        </div>
+        <div class="get-main">
+          <h3>What you need</h3>
+          <ul class="needs">
+            <li><a href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer"><strong>Blender</strong><span>5.3 or newer</span></a></li>
+            <li><a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener noreferrer"><strong>Minecraft Java Edition</strong><span>1.21.11 with Fabric</span></a></li>
+            <li><a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener noreferrer"><strong>Fabric API</strong><span>for 1.21.11</span></a></li>
+            <li><a href="https://modrinth.com/mod/npc-studio" target="_blank" rel="noopener noreferrer"><strong>NPC Studio</strong><span>1.4.0, poses your characters</span></a></li>
+          </ul>
+          <h3>Install it in Blender</h3>
+          <ol class="install">
+            <li>Open <b>Edit → Preferences → Add-ons</b>.</li>
+            <li>Click the small arrow at the top right and choose <b>Install from Disk...</b></li>
+            <li>Pick <b>MineRender_v3.9.0.zip</b>. Do not unzip it.</li>
+            <li>Close the Preferences, move the mouse over the 3D view and press <b>N</b>. Open the tab <b>MineRender</b>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="block about" id="about" aria-labelledby="about-title">
+        <img src="images/robot.webp" alt="A white robot with the star of Atom Studios on its chest waves next to Alex in a village" width="1600" height="900" loading="lazy" decoding="async" />
+        <div>
+          <h2 id="about-title">Made by AtommHere.</h2>
+          <p>AtommHere is the Minecraft thumbnail designer behind Atom Studios. MineRender is made for thumbnails like the ones in the portfolio: a world you built, characters you posed, and light that makes people click.</p>
+          <div class="chips">
+            <a href="https://www.atomstudios.in/" target="_blank" rel="noopener">Portfolio <strong>atomstudios.in</strong></a>
+            <a href="https://discord.com/users/918805964965171220" target="_blank" rel="noopener noreferrer">Discord <strong>@atommhere</strong></a>
+            <a href="https://x.com/AtomOffical" target="_blank" rel="noopener noreferrer">Twitter <strong>@AtomOffical</strong></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions? Answers.</h2>
+        <div class="faq">
+          <details><summary>Do I need to know Blender?</summary><p>No. Import, looks and rendering are buttons in one tab, and the guide shows every step from the download to the finished picture.</p></details>
+          <details><summary>Does it change my world?</summary><p>No. MineRender only reads the saved world. Choose Save and Quit to Title in Minecraft first, so it sees your latest changes.</p></details>
+          <details><summary>Can I use a world without NPC Studio characters?</summary><p>Yes. Type in the X and Z of the place you want, and choose how many chunks come in. Villagers, animals and monsters of the world come with it.</p></details>
+          <details><summary>Which Minecraft version do I need?</summary><p>1.21.11 with Fabric, Fabric API and NPC Studio. Worlds that were last saved in a newer version were not tested.</p></details>
+          <details><summary>Can I still change characters after the import?</summary><p>Yes, right in Blender: pose, skin, armor, trims, items, enchantment glint and cape. A button brings back how each one came in.</p></details>
+          <details><summary>Can I animate them?</summary><p>Yes. Poses take keyframes, capes move in the wind, and water, rain and snow move with the timeline.</p></details>
+          <details><summary>Does it work on Mac or Linux?</summary><p>It was not tested there. It was made and tested on Windows 11.</p></details>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <div class="foot-main">
+          <div><strong>MineRender<span aria-hidden="true">✳</span></strong><p>by <a href="https://www.atomstudios.in/">Atom Studios</a></p></div>
+          <nav aria-label="Page navigation"><a href="#looks">Looks</a><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">Questions</a></nav>
+        </div>
+        <div class="foot-end">
+          <p>© 2026 Atom Studios. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Blender is a trademark of the Blender Foundation. NPC Studio is a mod by Seltop.</p>
+          <div class="foot-social"><a href="https://discord.com/users/918805964965171220" aria-label="Discord" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 127 96" aria-hidden="true"><path d="M107.7 8.1A105 105 0 0 0 81.9 0l-3.2 6.5a97 97 0 0 0-30.4 0L45.1 0a105 105 0 0 0-25.8 8.1C3 32.2-1.4 55.7.8 78.9A104 104 0 0 0 32.5 95l6.8-11a67 67 0 0 1-10.7-5.2l2.6-2a75 75 0 0 0 64.6 0l2.6 2a68 68 0 0 1-10.7 5.2l6.8 11a104 104 0 0 0 31.7-16.1c2.6-26.9-4.4-50.2-18.5-70.8ZM42.1 64.8c-6.3 0-11.5-5.8-11.5-12.9S35.7 39 42.1 39s11.6 5.8 11.5 12.9-5.1 12.9-11.5 12.9Zm42.8 0c-6.3 0-11.5-5.8-11.5-12.9S78.5 39 84.9 39s11.6 5.8 11.5 12.9-5.1 12.9-11.5 12.9Z"/></svg></a><a href="https://x.com/AtomOffical" aria-label="X, formerly Twitter" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a></div>
+        </div>
+      </footer>
+    </div>
+
+    <dialog id="search-dialog" class="search" aria-label="Search the page">
+      <div class="corner-brand" aria-hidden="true">MineRender<span>✳</span></div>
+      <button class="escape" data-close aria-label="Close search">esc</button>
+      <div class="palette">
+        <label class="palette-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="search-input" type="search" placeholder="Search looks, features, answers" autocomplete="off" /></label>
+        <div id="search-results" class="palette-results" role="listbox" aria-label="Results"></div>
+      </div>
+    </dialog>
+
+    <dialog id="picture-dialog" class="picture" aria-label="Picture made with MineRender">
+      <img id="picture-image" alt="" width="1600" height="900" />
+      <div class="picture-bar">
+        <p><strong id="picture-title"></strong><span id="picture-note"></span></p>
+        <div><button id="picture-back" aria-label="Previous picture">‹</button><button id="picture-next" aria-label="Next picture">›</button></div>
+      </div>
+      <button class="picture-close" data-close aria-label="Close picture">×</button>
+    </dialog>
+
+    <dialog id="download-dialog" class="download" aria-labelledby="download-title">
+      <button class="escape" data-close aria-label="Close download window">esc</button>
+      <div class="download-card">
+        <svg class="download-star" viewBox="0 0 192 192" aria-hidden="true"><path d="M96 27v138M27 96h138M47.2 47.2l97.6 97.6M144.8 47.2l-97.6 97.6" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/></svg>
+        <h2 id="download-title">MineRender 3.9.0</h2>
+        <p>For Blender 5.3 or newer. One small zip that you install as it is, and a guide that takes you from the download to your first render.</p>
+        <a class="download-go" href="download/MineRender_v3.9.0.zip" download>Download the zip <span>360 KB</span></a>
+        <a class="download-guide" href="download/MineRender_v3.9.0_Guide.pdf" target="_blank" rel="noopener">Open the guide (PDF)</a>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://minerender.atomstudios.in/sitemap.xml
