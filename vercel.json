@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/download/MineRender_v3.9.0.zip",
+      "destination": "https://github.com/AtommHere/MineRender/releases/download/v3.9.0/MineRender_v3.9.0.zip",
+      "permanent": false
+    }
+  ]
+}
